@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOSSOM CALC 🌸</title>
+<style>
+    /* Animated pastel background */
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(-45deg, #ffe4ec, #fff0f5, #ffe0f7, #ffd6e8);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+    }
+
+    /* Calculator container */
+    .calculator {
+        background: #fff0f5;
+        border-radius: 35px;
+        box-shadow: 0 20px 50px rgba(255,105,180,0.3);
+        padding: 30px;
+        width: 340px;
+        text-align: center;
+    }
+
+    /* Title */
+    .calculator h2 {
+        color: #ff69b4;
+        font-size: 2rem;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+    }
+
+    /* Display */
+    input[type="text"] {
+        width: 100%;
+        height: 60px;
+        border-radius: 25px;
+        border: none;
+        font-size: 28px;
+        padding: 10px;
+        margin-bottom: 25px;
+        text-align: right;
+        background: #ffe4ec;
+        box-shadow: inset 0 6px 12px rgba(0,0,0,0.1);
+        color: #ff1493;
+    }
+
+    /* Buttons grid */
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+    }
+
+    /* Button styles */
+    button {
+        padding: 22px;
+        font-size: 20px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        color: white;
+        background: linear-gradient(145deg, #ffb6c1, #ff69b4);
+        box-shadow: 0 8px 20px rgba(255,105,180,0.4);
+        transition: all 0.25s ease-in-out;
+        position: relative;
+    }
+
+    button:hover {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 12px 25px rgba(255,105,180,0.6);
+    }
+
+    /* Operators */
+    button.operator {
+        background: linear-gradient(145deg, #ff69b4, #ff1493);
+    }
+
+    /* Equal button */
+    button.equal {
+        background: linear-gradient(145deg, #ff1493, #ff69b4);
+        font-weight: bold;
+    }
+
+    /* Clear button */
+    button.clear {
+        grid-column: span 4;
+        background: linear-gradient(145deg, #ff69b4, #ff1493);
+        font-weight: bold;
+    }
+
+    /* Emoji icons on buttons */
+    button::after {
+        content: attr(data-emoji);
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        font-size: 14px;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>BLOSSOM CALC 🌸</h2>
+    <input type="text" id="display" readonly>
+    <div class="buttons">
+        <button data-emoji="🌷" onclick="appendNumber('7')">7</button>
+        <button data-emoji="🌸" onclick="appendNumber('8')">8</button>
+        <button data-emoji="💖" onclick="appendNumber('9')">9</button>
+        <button class="operator" data-emoji="➗" onclick="chooseOperation('/')">÷</button>
+
+        <button data-emoji="🌺" onclick="appendNumber('4')">4</button>
+        <button data-emoji="💐" onclick="appendNumber('5')">5</button>
+        <button data-emoji="🌼" onclick="appendNumber('6')">6</button>
+        <button class="operator" data-emoji="✖️" onclick="chooseOperation('*')">×</button>
+
+        <button data-emoji="🌹" onclick="appendNumber('1')">1</button>
+        <button data-emoji="🌻" onclick="appendNumber('2')">2</button>
+        <button data-emoji="🌟" onclick="appendNumber('3')">3</button>
+        <button class="operator" data-emoji="➖" onclick="chooseOperation('-')">−</button>
+
+        <button data-emoji="🍓" onclick="appendNumber('0')">0</button>
+        <button data-emoji="✨" onclick="appendNumber('.')">.</button>
+        <button class="equal" data-emoji="💝" onclick="compute()">=</button>
+        <button class="operator" data-emoji="➕" onclick="chooseOperation('+')">+</button>
+
+        <button class="clear" data-emoji="❌" onclick="clearDisplay()">C</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById('display');
+let currentOperand = '';
+let previousOperand = '';
+let operation = null;
+
+function appendNumber(number) {
+    if(number === '.' && currentOperand.includes('.')) return;
+    currentOperand += number;
+    updateDisplay();
+}
+
+function chooseOperation(op) {
+    if(currentOperand === '') return;
+    if(previousOperand !== '') compute();
+    operation = op;
+    previousOperand = currentOperand;
+    currentOperand = '';
+}
+
+function compute() {
+    let result;
+    const prev = parseFloat(previousOperand);
+    const current = parseFloat(currentOperand);
+    if(isNaN(prev) || isNaN(current)) return;
+    switch(operation) {
+        case '+': result = prev + current; break;
+        case '-': result = prev - current; break;
+        case '*': result = prev * current; break;
+        case '/': result = prev / current; break;
+        default: return;
+    }
+    currentOperand = result;
+    operation = null;
+    previousOperand = '';
+    updateDisplay();
+}
+
+function updateDisplay() {
+    display.value = currentOperand;
+}
+
+function clearDisplay() {
+    currentOperand = '';
+    previousOperand = '';
+    operation = null;
+    updateDisplay();
+}
+</script>
+
+</body>
+</html>
+
+       
